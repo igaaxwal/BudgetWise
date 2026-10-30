@@ -1,0 +1,123 @@
+
+from fastapi import Depends, FastAPI, HTTPException
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from database import Base, engine, get_db
+from models import Transaction
+from schemas import TransactionCreate, TransactionResponse
+
+Base.metadata.create_all(bind=engine)
+
+app = FastAPI(
+    title="BudgetWise API",
+    version="1.0.0"
+)
+
+
+@app.get("/")
+def home():
+    return {"message": "Welcome to the BudgetWise API!"}
+
+
+@app.get("/health")
+def health_check():
+    return {"status": "healthy"}
+
+
+@app.post(
+    "/transactions",
+    response_model=TransactionResponse,
+    status_code=201
+)
+def create_transaction(
+    transaction: TransactionCreate,
+    db: Session = Depends(get_db)
+):
+    new_transaction = Transaction(
+        **transaction.model_dump()
+    )
+
+    db.add(new_transaction)
+    db.commit()
+    db.refresh(new_transaction)
+
+    return new_transaction
+
+
+@app.get(
+    "/transactions",
+    response_model=list[TransactionResponse]
+)
+def get_transactions(
+    db: Session = Depends(get_db)
+):
+    transactions = db.scalars(
+        select(Transaction).order_by(Transaction.id)
+    ).all()
+
+    return transactions
+
+
+@app.get(
+    "/transactions/{transaction_id}",
+    response_model=TransactionResponse
+)
+def get_transaction(
+    transaction_id: int,
+    db: Session = Depends(get_db)
+):
+    transaction = db.get(Transaction, transaction_id)
+
+    if transaction is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Transaction not found"
+        )
+
+    return transaction
+
+
+@app.put(
+    "/transactions/{transaction_id}",
+    response_model=TransactionResponse
+)
+def update_transaction(
+    transaction_id: int,
+    updated_data: TransactionCreate,
+    db: Session = Depends(get_db)
+):
+    transaction = db.get(Transaction, transaction_id)
+
+    if transaction is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Transaction not found"
+        )
+
+    for field, value in updated_data.model_dump().items():
+        setattr(transaction, field, value)
+
+    db.commit()
+    db.refresh(transaction)
+
+    return transaction
+
+
+@app.delete("/transactions/{transaction_id}")
+def delete_transaction(
+    transaction_id: int,
+    db: Session = Depends(get_db)
+):
+    transaction = db.get(Transaction, transaction_id)
+
+    if transaction is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Transaction not found"
+        )
+
+    db.delete(transaction)
+    db.commit()
+
+    return {"message": "Transaction deleted successfully"}
