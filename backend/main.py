@@ -1,19 +1,26 @@
-
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from database import Base, engine, get_db
 from models import Transaction
 from schemas import TransactionCreate, TransactionResponse
-from fastapi.middleware.cors import CORSMiddleware
+
+from budget_analysis import generate_monthly_summary
+
 
 Base.metadata.create_all(bind=engine)
+
 
 app = FastAPI(
     title="BudgetWise API",
     version="1.0.0"
 )
+
+
+# Allow the local React development server to access the API.
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -28,12 +35,16 @@ app.add_middleware(
 
 @app.get("/")
 def home():
-    return {"message": "Welcome to the BudgetWise API!"}
+    return {
+        "message": "Welcome to the BudgetWise API!"
+    }
 
 
 @app.get("/health")
 def health_check():
-    return {"status": "healthy"}
+    return {
+        "status": "healthy"
+    }
 
 
 @app.post(
@@ -131,4 +142,29 @@ def delete_transaction(
     db.delete(transaction)
     db.commit()
 
-    return {"message": "Transaction deleted successfully"}
+    return {
+        "message": "Transaction deleted successfully"
+    }
+
+
+# Monthly financial analysis endpoint
+
+@app.get("/analysis/monthly")
+def get_monthly_analysis(
+    year: int = Query(ge=2000, le=2100),
+    month: int = Query(ge=1, le=12),
+    budget_cents: int = Query(gt=0),
+    db: Session = Depends(get_db)
+):
+    transactions = db.scalars(
+        select(Transaction)
+    ).all()
+
+    summary = generate_monthly_summary(
+        transactions=transactions,
+        year=year,
+        month=month,
+        budget_cents=budget_cents
+    )
+
+    return summary
