@@ -1,5 +1,8 @@
+import os
+
 from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -19,14 +22,25 @@ app = FastAPI(
 )
 
 
-# Allow the local React development server to access the API.
+allowed_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+
+
+frontend_url = os.getenv("FRONTEND_URL", "")
+
+if frontend_url:
+    for url in frontend_url.split(","):
+        url = url.strip().rstrip("/")
+
+        if url and url not in allowed_origins:
+            allowed_origins.append(url)
+
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-    ],
+    allow_origins=allowed_origins,
     allow_credentials=False,
     allow_methods=["GET", "POST", "PUT", "DELETE"],
     allow_headers=["Content-Type"],
@@ -147,7 +161,9 @@ def delete_transaction(
     }
 
 
-# Monthly financial analysis endpoint
+# --------------------------------------------------
+# Monthly budget analysis
+# --------------------------------------------------
 
 @app.get("/analysis/monthly")
 def get_monthly_analysis(

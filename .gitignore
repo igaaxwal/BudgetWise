@@ -6,7 +6,7 @@ venv/
 # Python cache
 __pycache__/
 *.py[cod]
-.pytest_cache/
+.pytest_cache/r
 
 # Local SQLite databases
 *.db
