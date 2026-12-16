@@ -1,0 +1,280 @@
+/* BudgetAnalyssis.css */
+.budget-analysis {
+  background: #ffffff;
+  border: 1px solid #e8ece6;
+  border-radius: 16px;
+  padding: 24px;
+  margin-top: 24px;
+  box-shadow: 0 4px 16px rgba(20, 45, 35, 0.04);
+}
+
+.budget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.budget-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #66836c;
+  margin: 0 0 8px;
+}
+
+.budget-header h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #173c2f;
+}
+
+.budget-description {
+  margin: 0;
+  color: #7a837c;
+  font-size: 14px;
+}
+
+.budget-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.5fr auto;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 24px;
+}
+
+.budget-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.budget-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #344a3c;
+}
+
+.budget-field input,
+.budget-field select {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  border: 1px solid #dfe5df;
+  border-radius: 8px;
+  padding: 0 12px;
+  background: #ffffff;
+  color: #243b2f;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.budget-field input:focus,
+.budget-field select:focus {
+  outline: none;
+  border-color: #42715a;
+  box-shadow: 0 0 0 3px rgba(66, 113, 90, 0.1);
+}
+
+.budget-button {
+  background: #194b39;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0 20px;
+  height: 42px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.budget-button:hover {
+  background: #28644b;
+}
+
+.budget-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.budget-error {
+  background: #fff0ef;
+  color: #a23832;
+  border: 1px solid #f4d0cc;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+.budget-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.budget-stat {
+  background: #f5f7f2;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.budget-stat span {
+  font-size: 12px;
+  color: #748075;
+}
+
+.budget-stat strong {
+  font-size: 24px;
+  color: #193e30;
+}
+
+.budget-stat strong.positive {
+  color: #23734c;
+}
+
+.budget-stat strong.negative {
+  color: #c44d3b;
+}
+
+.budget-progress-section {
+  margin-bottom: 28px;
+}
+
+.budget-progress-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: #4a5a50;
+}
+
+.budget-progress-heading strong {
+  color: #193e30;
+}
+
+.budget-progress-track {
+  height: 14px;
+  background: #e9eee7;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.budget-progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.budget-progress-fill.safe {
+  background: #438d63;
+}
+
+.budget-progress-fill.warning {
+  background: #e4a43c;
+}
+
+.budget-progress-fill.exceeded {
+  background: #d65b50;
+}
+
+.budget-status {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.budget-status.safe {
+  background: #e5f3e8;
+  color: #277446;
+}
+
+.budget-status.warning {
+  background: #fff1d6;
+  color: #a66c13;
+}
+
+.budget-status.exceeded {
+  background: #ffe4e0;
+  color: #ba4138;
+}
+
+.budget-category-section {
+  border-top: 1px solid #edf0ea;
+  padding-top: 24px;
+}
+
+.budget-category-section h3 {
+  font-size: 16px;
+  color: #193e30;
+  margin: 0 0 18px;
+}
+
+.budget-category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.budget-category-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  background: #f7f9f5;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #45554a;
+}
+
+.budget-category-row strong {
+  color: #193e30;
+}
+
+.budget-empty {
+  font-size: 13px;
+  color: #88918a;
+}
+
+.budget-note {
+  margin: 24px 0 0;
+  font-size: 12px;
+  color: #89928a;
+}
+
+@media (max-width: 900px) {
+  .budget-controls {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .budget-summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .budget-analysis {
+    padding: 18px;
+  }
+
+  .budget-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .budget-button {
+    width: 100%;
+  }
+
+  .budget-stat strong {
+    font-size: 21px;
+  }
+}

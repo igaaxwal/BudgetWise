@@ -2,6 +2,7 @@
 // App.jsx
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
+import BudgetAnalysis from "./BudgetAnalysis";
 
 const API_URL =
   import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
@@ -400,7 +401,7 @@ function App() {
 
                 {categorySpending.length === 0 ? (
                   <p className="empty-state">
-                    Add an expense to see your spending breakdown.
+                    Add an expense to see your spending breakdown
                   </p>
                 ) : (
                   <div className="category-list">
@@ -460,11 +461,13 @@ function App() {
                 </div>
 
                 <p className="insight-note">
-                  Monthly budgets and budget warnings will be added
-                  in the next development stage.
+                  Select a month and enter a spending limit below
+                  to analyse your budget.
                 </p>
               </div>
             </section>
+
+            <BudgetAnalysis />
           </>
         )}
 
